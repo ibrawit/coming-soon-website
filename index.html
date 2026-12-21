@@ -1,65 +1,114 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-contact="off">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>بوابة 4U</title>
-<meta name="description" content="خدمات 4U في مكان واحد: أدوات للتحليل والأتمتة والذكاء الاصطناعي">
+<meta name="description" content="بوابة 4U">
+<meta name="theme-color" content="#0b0a1a">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#dfeaff,#10142b);--a:light-dark(#8fe3dc,#0f6d70);--b:light-dark(#ffc39a,#8a4326);--c:light-dark(#d3b8ff,#5a3a9c);--ink:light-dark(#12131a,#fff);--sub:light-dark(#474b5e,#ccd0e4);--glass:light-dark(#ffffff94,#ffffff17);--edge:light-dark(#ffffffd9,#ffffff33);--chip:light-dark(#ffffffd9,#ffffff24);--solid:light-dark(#12131a,#fff);--on:light-dark(#fff,#12131a);--soft:light-dark(#12131a26,#ffffff38)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.6 Alexandria,Tahoma,sans-serif;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax 46vmax at 88% 12%,var(--a),transparent 70%),radial-gradient(52vmax 44vmax at 30% 48%,var(--b),transparent 70%),radial-gradient(60vmax 50vmax at 78% 96%,var(--c),transparent 70%),var(--bg)}
-.w{width:100%;max-width:1080px;margin-inline:auto;padding-inline:18px}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.6 Alexandria,Tahoma,sans-serif;overflow-x:clip;padding-bottom:84px}
+.w{width:100%;max-width:1040px;margin-inline:auto;padding-inline:18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{padding-block:30px 24px;display:grid;place-items:center}
+.logo{display:grid;place-items:center;width:84px;height:84px;border-radius:26px;background:var(--solid);color:var(--on);font-weight:700;font-size:33px;direction:ltr}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+nav a{display:flex;flex-direction:column;padding:14px;border-radius:26px;color:inherit;text-decoration:none;transition:transform .18s}
+nav a:active{transform:scale(.98)}nav a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+nav .aw{grid-column:1/-1;padding:18px}
+svg{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.art{display:block;width:100%;height:104px;margin-bottom:12px}.aw .art{height:170px}
+.s{fill:var(--solid);stroke:none}.f{fill:var(--soft);stroke:none}.p{fill:var(--chip);stroke:none}.o{stroke:var(--on)}.n{fill:var(--on);stroke:none}.b{stroke:var(--soft)}
+.ic{display:none}
+strong{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:16px;line-height:1.45;font-weight:600}.aw strong{font-size:22px}
+strong::after{content:"";flex:none;width:.95em;height:.95em;background:currentColor;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 13L3 3M3 11V3h8'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:var(--m);mask:var(--m)}
+small{display:block;font-size:14px;line-height:1.6;color:var(--sub)}
+footer{margin-top:auto;padding-block:26px;text-align:center;font-size:14px;color:var(--sub)}
+@media(min-width:720px){nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}nav .aw{grid-column:span 2;grid-row:span 2;padding:24px}.aw .art{height:auto;flex:1;min-height:190px}.aw strong{font-size:26px}}
+
+body{color-scheme:dark;--bg:#0b0a1a;--ink:#fff;--sub:#c6c4dd;--solid:#fff;--on:#0b0a1a;--soft:#ffffff30;--chip:#ffffff26}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(50vmax 40vmax at 50% -6%,#5b3df0,transparent 70%),radial-gradient(46vmax 40vmax at 0 62%,#c22f86aa,transparent 70%),radial-gradient(46vmax 42vmax at 100% 92%,#0c93a8aa,transparent 70%),#0b0a1a}
+nav a{--on:#0b0a1a;--solid:var(--g);background:#ffffff14;border:1px solid #ffffff2e;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.aw{--g:#b9a5ff}.ai{--g:#ff9ad0}.n8n{--g:#ffb27a}.apps{--g:#74e3e6}.vpn{--g:#8fc0ff}
+
+
+
+
+@media(min-width:720px){main{margin-block:auto}}
+@media(hover:hover){nav a:hover{transform:translateY(-3px)}}
+[hidden],[data-contact=off] #bar{display:none!important}
+#bar{position:fixed;z-index:9;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:99px;background:#000;border:1px solid #ffffff40;box-shadow:0 8px 26px #0006}
+#bar a{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:99px;color:#fff;font-weight:500;font-size:15px;white-space:nowrap;text-decoration:none}
+#bar svg{width:19px;height:19px;stroke:currentColor;stroke-width:2}#bar a[aria-current]{background:#fff;color:#000}#bar a:focus-visible{outline:3px solid #8fc0ff;outline-offset:2px}
+#contact{max-width:600px}#contact>div{padding:24px 20px;border-radius:28px;background:#ffffff14;border:1px solid #ffffff2e;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+h1{margin:0 0 18px;font-size:30px;line-height:1.3;font-weight:700}h1:focus{outline:0}
+label{display:block;margin-bottom:6px;font-size:15px;font-weight:500}
+input,textarea{display:block;width:100%;min-height:52px;padding:12px 16px;border:1.5px solid #ffffff3d;border-radius:16px;background:#0b0a1a80;color:#fff;font:16px/1.7 Alexandria,Tahoma,sans-serif}
+textarea{min-height:150px;resize:vertical}input:focus,textarea:focus{outline:0;border-color:#b9a5ff;box-shadow:0 0 0 3px #b9a5ff40}
+input:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 99px #1d1838 inset}
+[aria-invalid=true]{border-color:#ff9a9a}.er{min-height:22px;margin:3px 0 9px;font-size:14px;color:#ffb0b0}
+.hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
+.btn{width:100%;min-height:54px;border:0;border-radius:99px;background:#fff;color:#0b0a1a;font:600 17px Alexandria,Tahoma,sans-serif;cursor:pointer}.btn:focus-visible{outline:3px solid #b9a5ff;outline-offset:3px}.btn[aria-busy=true]{background:#ffffffb8}
+#fail{margin:14px 0 0;color:#ffb0b0;font-size:15px}#fail:empty{display:none}
+#done{text-align:center}#done svg{width:76px;height:76px;margin-bottom:14px;stroke:#74e3e6;stroke-width:1.6}#done p{margin:0 0 20px;color:var(--sub)}#done h1{margin-bottom:6px}
+@media(min-width:720px){#contact>div{padding:34px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:719px){.typing #bar{display:none}}
 </style>
 </head>
 <body>
-<style>
-header{padding-block:clamp(22px,4vw,40px) clamp(22px,3vw,32px)}
-.logo{display:grid;place-items:center;width:56px;height:56px;border-radius:17px;background:var(--solid);color:var(--on);font-weight:700;font-size:22px;direction:ltr;box-shadow:0 8px 20px #12131a33}
-h1{margin:22px 0 0;font-size:clamp(32px,6vw,50px);line-height:1.25;font-weight:700}
-header p{margin:6px 0 0;color:var(--sub);font-size:17px}
-</style>
-<header class="w">
-  <div class="logo">4U</div>
-  <h1>خدمات 4U في مكان واحد</h1>
-  <p>أدوات للتحليل والأتمتة والذكاء الاصطناعي</p>
-</header>
-<style>
-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-nav a{display:flex;flex-direction:column;padding:14px;border-radius:26px;background:var(--glass);border:1.5px solid var(--edge);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 12px 30px #2a2f5a1f;color:inherit;text-decoration:none;transition:transform .18s}
-nav a:hover{transform:translateY(-3px)}nav a:active{transform:scale(.98)}
-nav a:focus-visible{outline:3px solid var(--solid);outline-offset:3px}
-nav svg{display:block;width:100%;height:104px;margin-bottom:12px;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.s{fill:var(--solid);stroke:none}.f{fill:var(--soft);stroke:none}.p{fill:var(--chip);stroke:none}.o{stroke:var(--on)}
-nav strong{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:16px;line-height:1.45;font-weight:600}
-nav strong::after{content:"";flex:none;width:.95em;height:.95em;background:currentColor;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 13L3 3M3 11V3h8'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:var(--m);mask:var(--m)}
-nav a>span{font-size:14px;line-height:1.6;color:var(--sub)}
-nav .aw{grid-column:1/-1;padding:18px}
-.aw svg{height:170px}.aw strong{font-size:22px}
-@media(min-width:720px){nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}nav .aw{grid-column:span 2;grid-row:span 2;padding:24px}.aw svg{height:auto;flex:1;min-height:190px}.aw strong{font-size:26px}}
-footer{margin-top:auto;padding-block:28px;font-size:14px;color:var(--sub);text-align:center}
-</style>
-<main class="w"><nav aria-label="الخدمات">
-  <a class="aw" href="https://aw.4u.ax">
-    <svg viewBox="0 0 340 170" aria-hidden="true"><path d="M10 158h320" stroke="var(--soft)"/><g class="f"><rect x="22" y="112" width="26" height="40" rx="8"/><rect x="62" y="92" width="26" height="60" rx="8"/><rect x="102" y="102" width="26" height="50" rx="8"/><rect x="142" y="74" width="26" height="78" rx="8"/><rect x="182" y="84" width="26" height="68" rx="8"/><rect x="222" y="54" width="26" height="98" rx="8"/><rect x="302" y="68" width="26" height="84" rx="8"/></g><rect class="s" x="262" y="30" width="26" height="122" rx="8"/><path d="M35 92l40-20 40 10 40-28 40 10 40-30 40-20"/><circle class="s" cx="275" cy="14" r="6"/></svg>
-    <strong>مساحة العمل الأكاديمية</strong><span>مجموعة أدوات تحليلية للشأن الأكاديمي</span></a>
-  <a href="https://ai.4u.ax">
-    <svg viewBox="0 0 150 104" aria-hidden="true"><rect class="p" x="8" y="12" width="92" height="34" rx="15"/><path d="M24 29h44" stroke="var(--soft)" stroke-width="5"/><rect class="s" x="42" y="56" width="100" height="36" rx="16"/><path class="o" d="M60 74h38" stroke-width="5" opacity=".55"/><path fill="var(--on)" stroke="none" d="M122 63l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></svg>
-    <strong>الذكاء الاصطناعي</strong><span>أبرز نماذج الذكاء الاصطناعي في صفحة واحدة</span></a>
-  <a href="https://n8n.4u.ax">
-    <svg viewBox="0 0 150 104" aria-hidden="true"><path d="M42 52h16c22 0 14-28 38-28h10M58 52c22 0 14 28 38 28h10"/><rect class="s" x="8" y="35" width="36" height="34" rx="11"/><path fill="var(--on)" stroke="none" d="M28 41l-9 13h6l-2 9 10-13h-7z"/><rect class="p" x="106" y="8" width="36" height="32" rx="11"/><rect class="p" x="106" y="64" width="36" height="32" rx="11"/><path d="M117 24l5 5 9-10M117 80l5 5 9-10"/></svg>
-    <strong>الأتمتة</strong><span>إنجاز المهام المتكررة تلقائيًا</span></a>
-  <a href="https://apps.4u.ax">
-    <svg viewBox="0 0 150 104" aria-hidden="true"><rect class="p" x="12" y="10" width="38" height="38" rx="12"/><rect class="s" x="56" y="10" width="38" height="38" rx="12"/><rect class="f" x="100" y="10" width="38" height="38" rx="12"/><rect class="f" x="12" y="56" width="38" height="38" rx="12"/><rect class="p" x="56" y="56" width="38" height="38" rx="12"/><rect class="p" x="100" y="56" width="38" height="38" rx="12"/><path class="o" d="M69 35l12-12M71 23h10v10"/></svg>
-    <strong>التطبيقات</strong><span>تطبيقات <bdi>4U</bdi> الأخرى</span></a>
-  <a href="https://vpn.4u.ax">
-    <svg viewBox="0 0 150 104" aria-hidden="true"><circle class="p" cx="75" cy="52" r="48"/><circle class="f" cx="75" cy="52" r="36"/><path d="M4 52h30M116 52h30" stroke-dasharray="1 8"/><path class="s" d="M75 24l22 8v17c0 14-9 24-22 30-13-6-22-16-22-30V32z"/><path class="o" d="M66 51l7 7 12-14" stroke-width="3.500"/></svg>
-    <strong>الاتصال الآمن</strong><span>إدارة الشبكة الخاصة <bdi>VPN</bdi></span></a>
+<header><div class="logo">4U</div></header>
+<main class="w" id="services"><nav aria-label="الخدمات">
+<a class="aw" href="https://aw.4u.ax"><svg class="art" viewBox="0 0 340 170" aria-hidden="true"><path class="b" d="M10 158h320"/><rect class="f" x="22" y="112" width="26" height="40" rx="8"/><rect class="f" x="62" y="92" width="26" height="60" rx="8"/><rect class="f" x="102" y="102" width="26" height="50" rx="8"/><rect class="f" x="142" y="74" width="26" height="78" rx="8"/><rect class="f" x="182" y="84" width="26" height="68" rx="8"/><rect class="f" x="222" y="54" width="26" height="98" rx="8"/><rect class="f" x="302" y="68" width="26" height="84" rx="8"/><rect class="s" x="262" y="30" width="26" height="122" rx="8"/><path d="M35 92l40-20 40 10 40-28 40 10 40-30 40-20"/><circle class="s" cx="275" cy="14" r="6"/></svg><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-6M12 19V5M19 19v-9"/></svg></i><span class="t"><strong>مساحة العمل الأكاديمية</strong><small>مجموعة أدوات تحليلية للشأن الأكاديمي</small></span></a>
+<a class="ai" href="https://ai.4u.ax"><svg class="art" viewBox="0 0 150 104" aria-hidden="true"><rect class="p" x="8" y="12" width="92" height="34" rx="15"/><path class="b" d="M24 29h44" stroke-width="5"/><rect class="s" x="42" y="56" width="100" height="36" rx="16"/><path class="o" d="M60 74h38" stroke-width="5" opacity=".55"/><path class="n" d="M122 63l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></svg><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l1.900 5.100L18 11l-5.100 1.900L11 18l-1.900-5.100L4 11l5.100-1.900zM18.500 15.500v5M16 18h5"/></svg></i><span class="t"><strong>الذكاء الاصطناعي</strong><small>أبرز نماذج الذكاء الاصطناعي في صفحة واحدة</small></span></a>
+<a class="n8n" href="https://n8n.4u.ax"><svg class="art" viewBox="0 0 150 104" aria-hidden="true"><path d="M42 52h16c22 0 14-28 38-28h10M58 52c22 0 14 28 38 28h10"/><rect class="s" x="8" y="35" width="36" height="34" rx="11"/><path class="n" d="M28 41l-9 13h6l-2 9 10-13h-7z"/><rect class="p" x="106" y="8" width="36" height="32" rx="11"/><rect class="p" x="106" y="64" width="36" height="32" rx="11"/><path d="M117 24l5 5 9-10M117 80l5 5 9-10"/></svg><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 9-12h-6z"/></svg></i><span class="t"><strong>الأتمتة</strong><small>إنجاز المهام المتكررة تلقائيًا</small></span></a>
+<a class="apps" href="https://apps.4u.ax"><svg class="art" viewBox="0 0 150 104" aria-hidden="true"><rect class="p" x="12" y="10" width="38" height="38" rx="12"/><rect class="s" x="56" y="10" width="38" height="38" rx="12"/><rect class="f" x="100" y="10" width="38" height="38" rx="12"/><rect class="f" x="12" y="56" width="38" height="38" rx="12"/><rect class="p" x="56" y="56" width="38" height="38" rx="12"/><rect class="p" x="100" y="56" width="38" height="38" rx="12"/><path class="o" d="M69 35l12-12M71 23h10v10"/></svg><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.800"/></svg></i><span class="t"><strong>التطبيقات</strong><small>تطبيقات <bdi>4U</bdi> الأخرى</small></span></a>
+<a class="vpn" href="https://vpn.4u.ax"><svg class="art" viewBox="0 0 150 104" aria-hidden="true"><circle class="p" cx="75" cy="52" r="48"/><circle class="f" cx="75" cy="52" r="36"/><path d="M4 52h20M126 52h20" stroke-dasharray="1 8"/><path class="s" d="M75 24l22 8v17c0 14-9 24-22 30-13-6-22-16-22-30V32z"/><path class="o" d="M66 51l7 7 12-14" stroke-width="3.500"/></svg><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.500 2.800v5.700c0 4.300-3.100 7.600-7.500 9.200-4.400-1.600-7.500-4.900-7.500-9.200V5.800zM8.800 12l2.300 2.300 4.200-4.700"/></svg></i><span class="t"><strong>الاتصال الآمن</strong><small>إدارة الشبكة الخاصة <bdi>VPN</bdi></small></span></a>
 </nav></main>
-<footer class="w"><span>© 2026 إبراهيم الغامدي</span></footer>
+<main class="w" id="contact" hidden><div>
+<form id="form" novalidate>
+<h1 tabindex="-1">تواصل معي</h1>
+<div class="two">
+<div><label for="name">الاسم</label><input id="name" name="name" autocomplete="name" maxlength="100" aria-describedby="e-name"><p class="er" id="e-name"></p></div>
+<div><label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" dir="ltr" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="e-email"><p class="er" id="e-email"></p></div>
+</div>
+<label for="message">الرسالة</label><textarea id="message" name="message" maxlength="4000" aria-describedby="e-message"></textarea><p class="er" id="e-message"></p>
+<div class="hp" aria-hidden="true"><label for="website">اترك هذا الحقل فارغًا</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<button class="btn" id="send">إرسال</button><p id="fail" role="alert"></p>
+</form>
+<div id="done" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M7.500 12.300l3 3 6-6.500"/></svg><h1 tabindex="-1">وصلتني رسالتك</h1><p id="donetext">شكرًا لك، سأرد عليك عبر بريدك.</p><button class="btn" id="again" type="button">رسالة جديدة</button></div>
+</div></main>
+<footer class="w">© 2026 إبراهيم الغامدي</footer>
+<div id="bar" role="navigation" aria-label="التنقل"><a href="#services" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.800"/></svg>الخدمات</a><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="3"/><path d="M4.500 8l7.500 5.500L19.500 8"/></svg>تواصل معي</a></div>
+<script>{
+const $=i=>document.getElementById(i),F=['name','email','message'],K='4u.contact';
+const views={services:$('services'),contact:$('contact')};
+const route=focus=>{const v=location.hash==='#contact'&&document.documentElement.dataset.contact==='on'?'contact':'services';
+  for(const k in views)views[k].hidden=k!==v;
+  document.querySelectorAll('#bar a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  scrollTo(0,0);if(focus&&v==='contact')views.contact.querySelector('form:not([hidden]) h1,div:not([hidden])>h1')?.focus({preventScroll:true})};
+document.querySelectorAll('#bar a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(location.hash!==a.hash)location.hash=a.hash;else route()}));
+addEventListener('hashchange',()=>route(true));route();
+const save=()=>{try{sessionStorage.setItem(K,JSON.stringify(F.map(i=>$(i).value)))}catch{}};
+try{(JSON.parse(sessionStorage.getItem(K))||[]).forEach((v,i)=>$(F[i]).value=v)}catch{}
+const bad=i=>{const v=$(i).value.trim();
+  if(i==='name')return v?'':'اكتب اسمك';
+  if(i==='email')return !v?'اكتب بريدك لأتمكن من الرد عليك':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'تأكد من كتابة البريد، مثل name@example.com';
+  return v?'':'اكتب رسالتك'};
+const mark=(i,m)=>{$('e-'+i).textContent=m;m?$(i).setAttribute('aria-invalid','true'):$(i).removeAttribute('aria-invalid')};
+F.forEach(i=>{$(i).addEventListener('input',()=>{save();mark(i,'')});
+  $(i).addEventListener('focus',()=>document.body.classList.add('typing'));$(i).addEventListener('blur',()=>document.body.classList.remove('typing'))});
+let busy=false;
+$('form').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;$('fail').textContent='';
+  let first;F.forEach(i=>{const m=bad(i);mark(i,m);if(m&&!first)first=i});if(first)return $(first).focus();
+  busy=true;$('send').textContent='جارٍ الإرسال…';$('send').setAttribute('aria-busy','true');
+  try{
+    const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries([...F,'website'].map(i=>[i,$(i).value.trim()])))});if(!r.ok)throw r.status;
+    $('form').reset();save();$('form').hidden=true;$('done').hidden=false;$('done').querySelector('h1').focus();
+  }catch(x){$('fail').textContent=x===429?'أرسلت عدة رسائل خلال وقت قصير. انتظر عشر دقائق ثم حاول مرة أخرى.':'تعذّر إرسال الرسالة، ونصّها ما زال محفوظًا هنا. حاول مرة أخرى بعد قليل.'}
+  busy=false;$('send').textContent='إرسال';$('send').removeAttribute('aria-busy')});
+$('again').addEventListener('click',()=>{$('done').hidden=true;$('form').hidden=false;$('name').focus()});
+}</script>
 </body>
 </html>
