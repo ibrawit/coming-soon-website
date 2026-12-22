@@ -5,3 +5,5 @@
 - `server.js`: يعرض الصفحة ويرسل الرسائل عبر Brevo.
 
 المتغيرات في Coolify (Runtime فقط، لا تُكتب هنا): `BREVO_API_KEY`، واختياريًا `CONTACT_TO` و`CONTACT_FROM` (كلاهما `admin@4u.ax` افتراضيًا). بدون المفتاح يختفي نموذج التواصل وتبقى الخدمات.
+
+مفتاح Brevo مقيّد: `Transactional email = All` والباقي `None`.

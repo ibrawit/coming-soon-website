@@ -18,15 +18,19 @@ const page = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 const pageOn = page.replace('data-contact="off"', 'data-contact="on"');
 let ready = false;
 
-// النموذج يظهر فقط بعد أن يقبل Brevo المفتاح.
+// النموذج يظهر فقط بعد أن يقبل Brevo المفتاح. الفحص من مورد Transactional email
+// لأن المفتاح المقيّد لا يصل إلى /account. ويتكرر يوميًا: يخفي النموذج إن أُلغي المفتاح،
+// ويبقيه مستخدمًا (Brevo ينهي المفتاح بعد 90 يومًا بلا استخدام).
 async function checkKey() {
   if (!KEY) return console.log('contact: off (BREVO_API_KEY غير مضبوط)');
   try {
-    const r = await fetch(API + '/account', { headers: { 'api-key': KEY }, signal: AbortSignal.timeout(10000) });
-    ready = r.ok;
-    console.log(r.ok ? 'contact: on' : `contact: off (Brevo ${r.status}: ${(await r.text()).slice(0, 200)})`);
+    const r = await fetch(API + '/smtp/statistics/aggregatedReport?days=1', { headers: { 'api-key': KEY }, signal: AbortSignal.timeout(10000) });
+    const why = r.ok ? '' : (await r.text()).slice(0, 200);
+    if (r.ok) ready = true;
+    else if (r.status === 401 || r.status === 403) ready = false;
+    console.log(`contact: ${ready ? 'on' : 'off'}${r.ok ? '' : ` (Brevo ${r.status}: ${why})`}`);
   } catch (e) { console.log('contact: check failed', e.message); }
-  if (!ready) setTimeout(checkKey, 60000).unref();
+  setTimeout(checkKey, ready ? 24 * 60 * 60 * 1000 : 60 * 1000).unref();
 }
 
 const WINDOW = 10 * 60 * 1000, PER_IP = 5, TOTAL = 40;
