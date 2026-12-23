@@ -62,6 +62,39 @@ function readBody(req, max = 32768) {
 }
 const text = (v, max) => typeof v === 'string' ? v.trim().slice(0, max) : '';
 
+const esc = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const when = new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { timeZone: 'Asia/Riyadh', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+
+// شكل الرسالة: جداول وأنماط داخلية لأن برامج البريد لا تدعم غيرها.
+function mail(name, email, message, date = new Date()) {
+  const n = esc(name), e = esc(email), at = esc(when.format(date));
+  const reply = `mailto:${encodeURIComponent(email).replace('%40', '@')}?subject=${encodeURIComponent('رد على رسالتك في 4u.ax')}`;
+  const font = "font-family:'Segoe UI',Tahoma,Arial,sans-serif;";
+  const row = (k, v) => `<tr><td width="76" style="${font}padding:7px 0;font-size:14px;line-height:22px;color:#6b6880;vertical-align:top;text-align:right">${k}</td><td style="${font}padding:7px 0;font-size:15px;line-height:22px;color:#17152b;text-align:right">${v}</td></tr>`;
+  return {
+    subject: `رسالة جديدة من ${name}`,
+    textContent: `رسالة جديدة من ${name}\n\n${message}\n\n----------\nالاسم: ${name}\nالبريد: ${email}\nالوقت: ${when.format(date)}`,
+    htmlContent: `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body dir="rtl" style="margin:0;padding:0;background:#efedf7">
+<div style="display:none;max-height:0;overflow:hidden">${esc(message.replace(/\s+/g, ' ').slice(0, 110))}</div>
+<table role="presentation" dir="rtl" width="100%" cellpadding="0" cellspacing="0" style="background:#efedf7"><tr><td align="center" style="padding:20px 12px">
+<table role="presentation" dir="rtl" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:20px;overflow:hidden">
+<tr><td style="background:#17123a;padding:22px 24px"><table role="presentation" dir="rtl" cellpadding="0" cellspacing="0"><tr>
+<td width="46" height="46" align="center" bgcolor="#ffffff" style="${font}width:46px;height:46px;border-radius:14px;background:#ffffff;color:#17123a;font-size:19px;font-weight:700"><span dir="ltr">4U</span></td>
+<td style="padding-right:14px;text-align:right"><div style="${font}font-size:13px;line-height:20px;color:#b9a5ff">رسالة جديدة من</div><div style="${font}font-size:20px;line-height:28px;font-weight:700;color:#ffffff"><bdi>${n}</bdi></div></td>
+</tr></table></td></tr>
+<tr><td style="padding:26px 24px 22px"><div dir="auto" style="${font}font-size:17px;line-height:30px;color:#17152b;text-align:right;word-break:break-word">${esc(message).replace(/\r?\n/g, '<br>')}</div></td></tr>
+<tr><td style="padding:0 24px"><table role="presentation" dir="rtl" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e3e0ef"><tr><td colspan="2" height="8" style="font-size:0;line-height:8px">&nbsp;</td></tr>
+${row('البريد', `<a dir="ltr" href="${esc(reply)}" style="color:#4b34c9;text-decoration:none;word-break:break-all">${e}</a>`)}
+${row('الوقت', at)}
+</table></td></tr>
+<tr><td style="padding:18px 24px 26px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" bgcolor="#4b34c9" style="border-radius:14px;background:#4b34c9"><a href="${esc(reply)}" style="${font}display:block;padding:14px 20px;font-size:16px;line-height:24px;font-weight:700;color:#ffffff;text-decoration:none">الرد على الرسالة</a></td></tr></table></td></tr>
+</table>
+<div dir="rtl" style="${font}padding:16px 0 4px;font-size:13px;line-height:20px;color:#6b6880;text-align:center">من صفحة «تواصل معي» في <span dir="ltr">4u.ax</span></div>
+</td></tr></table></body></html>`,
+  };
+}
+
 async function contact(req, res) {
   if (!ready) return send(res, 503, { error: 'off' });
   let from = '';
@@ -82,8 +115,7 @@ async function contact(req, res) {
         sender: { name: 'بوابة 4U', email: FROM },
         to: [{ email: TO }],
         replyTo: { email, name },
-        subject: `رسالة من ${name} عبر 4u.ax`,
-        textContent: `الاسم: ${name}\nالبريد: ${email}\n\n${message}\n\n--\nوصلت من نموذج «تواصل معي» في 4u.ax. اضغط «رد» للرد على المرسل.`,
+        ...mail(name, email, message),
       }),
       signal: AbortSignal.timeout(15000),
     });
@@ -93,7 +125,8 @@ async function contact(req, res) {
   } catch (e) { console.error('contact:', e.message); send(res, 502, { error: 'send' }); }
 }
 
-http.createServer((req, res) => {
+if (require.main !== module) module.exports = { mail };
+else http.createServer((req, res) => {
   const p = (req.url || '/').split('?')[0];
   if (p === '/healthz') return send(res, 200, 'ok', 'text/plain');
   if (p === '/api/contact') return req.method === 'POST' ? contact(req, res).catch(e => { console.error(e); if (!res.headersSent) send(res, 500, { error: 'server' }); }) : send(res, 405, { error: 'method' }, undefined, { Allow: 'POST' });
