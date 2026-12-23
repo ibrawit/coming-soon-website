@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-contact="off">
+<html lang="ar" dir="rtl" data-contact="off" data-turnstile="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -51,6 +51,7 @@ input:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 99p
 [aria-invalid=true]{border-color:#ff9a9a}.er{min-height:22px;margin:3px 0 9px;font-size:14px;color:#ffb0b0}
 .hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
 .btn{width:100%;min-height:54px;border:0;border-radius:99px;background:#fff;color:#0b0a1a;font:600 17px Alexandria,Tahoma,sans-serif;cursor:pointer}.btn:focus-visible{outline:3px solid #b9a5ff;outline-offset:3px}.btn[aria-busy=true]{background:#ffffffb8}
+#count{margin:-6px 0 10px;font-size:14px;color:var(--sub)}#count:empty{display:none}#ts{min-height:65px;margin-bottom:14px}[data-turnstile=''] #ts{display:none}
 #fail{margin:14px 0 0;color:#ffb0b0;font-size:15px}#fail:empty{display:none}
 #done{text-align:center}#done svg{width:76px;height:76px;margin-bottom:14px;stroke:#74e3e6;stroke-width:1.6}#done p{margin:0 0 20px;color:var(--sub)}#done h1{margin-bottom:6px}
 @media(min-width:720px){#contact>div{padding:34px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
@@ -73,8 +74,9 @@ input:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 99p
 <div><label for="name">الاسم</label><input id="name" name="name" autocomplete="name" maxlength="100" aria-describedby="e-name"><p class="er" id="e-name"></p></div>
 <div><label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" dir="ltr" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="e-email"><p class="er" id="e-email"></p></div>
 </div>
-<label for="message">الرسالة</label><textarea id="message" name="message" maxlength="4000" aria-describedby="e-message"></textarea><p class="er" id="e-message"></p>
+<label for="message">الرسالة</label><textarea id="message" name="message" maxlength="4000" aria-describedby="e-message"></textarea><p class="er" id="e-message"></p><p id="count" aria-live="polite"></p>
 <div class="hp" aria-hidden="true"><label for="website">اترك هذا الحقل فارغًا</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<div id="ts"></div>
 <button class="btn" id="send">إرسال</button><p id="fail" role="alert"></p>
 </form>
 <div id="done" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M7.500 12.300l3 3 6-6.500"/></svg><h1 tabindex="-1">وصلتني رسالتك</h1><p id="donetext">شكرًا لك، سأرد عليك عبر بريدك.</p><button class="btn" id="again" type="button">رسالة جديدة</button></div>
@@ -87,11 +89,21 @@ const views={services:$('services'),contact:$('contact')};
 const route=focus=>{const v=location.hash==='#contact'&&document.documentElement.dataset.contact==='on'?'contact':'services';
   for(const k in views)views[k].hidden=k!==v;
   document.querySelectorAll('#bar a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(v==='contact')setTimeout(()=>human());
   scrollTo(0,0);if(focus&&v==='contact')views.contact.querySelector('form:not([hidden]) h1,div:not([hidden])>h1')?.focus({preventScroll:true})};
 document.querySelectorAll('#bar a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(location.hash!==a.hash)location.hash=a.hash;else route()}));
 addEventListener('hashchange',()=>route(true));route();
 const save=()=>{try{sessionStorage.setItem(K,JSON.stringify(F.map(i=>$(i).value)))}catch{}};
 try{(JSON.parse(sessionStorage.getItem(K))||[]).forEach((v,i)=>$(F[i]).value=v)}catch{}
+const count=()=>{const l=$('message').maxLength-$('message').value.length;$('count').textContent=l<=500?'الأحرف المتبقية: '+l:''};
+$('message').addEventListener('input',count);count();
+const site=document.documentElement.dataset.turnstile;let token='',wid,asked=false;
+const human=()=>{if(!site||asked)return;asked=true;
+  window.tsReady=()=>{wid=turnstile.render('#ts',{sitekey:site,theme:'dark',language:'ar',size:'flexible',callback:t=>{token=t;$('fail').textContent=''},'expired-callback':()=>token='','error-callback':()=>{token=''}})};
+  const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tsReady';s.async=true;
+  s.onerror=()=>{asked=false;s.remove();$('fail').textContent='تعذّر تحميل التحقق. تأكد من اتصالك ثم حدّث الصفحة.'};document.head.append(s)};
+const fresh=()=>{token='';if(wid!==undefined)turnstile.reset(wid)};
+const MSG={limit:'أرسلت عدة رسائل خلال وقت قصير. انتظر عشر دقائق ثم حاول مرة أخرى.',full:'وصل النموذج إلى حدّه من الرسائل حاليًا، ونص رسالتك محفوظ هنا. حاول لاحقًا.',human:'لم يكتمل التحقق من أنك إنسان. انتظر علامة التحقق ثم أعد الإرسال، أو حدّث الصفحة.'};
 const bad=i=>{const v=$(i).value.trim();
   if(i==='name')return v?'':'اكتب اسمك';
   if(i==='email')return !v?'اكتب بريدك لأتمكن من الرد عليك':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'تأكد من كتابة البريد، مثل name@example.com';
@@ -102,11 +114,13 @@ F.forEach(i=>{$(i).addEventListener('input',()=>{save();mark(i,'')});
 let busy=false;
 $('form').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;$('fail').textContent='';
   let first;F.forEach(i=>{const m=bad(i);mark(i,m);if(m&&!first)first=i});if(first)return $(first).focus();
+  if(site&&!token){$('fail').textContent=MSG.human;return}
   busy=true;$('send').textContent='جارٍ الإرسال…';$('send').setAttribute('aria-busy','true');
   try{
-    const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries([...F,'website'].map(i=>[i,$(i).value.trim()])))});if(!r.ok)throw r.status;
+    const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries([...F.concat('website').map(i=>[i,$(i).value.trim()]),['token',token]]))});if(!r.ok)throw (await r.json().catch(()=>({}))).error;
     $('form').reset();save();$('form').hidden=true;$('done').hidden=false;$('done').querySelector('h1').focus();
-  }catch(x){$('fail').textContent=x===429?'أرسلت عدة رسائل خلال وقت قصير. انتظر عشر دقائق ثم حاول مرة أخرى.':'تعذّر إرسال الرسالة، ونصّها ما زال محفوظًا هنا. حاول مرة أخرى بعد قليل.'}
+  }catch(x){$('fail').textContent=MSG[x]||'تعذّر إرسال الرسالة، ونصّها ما زال محفوظًا هنا. حاول مرة أخرى بعد قليل.'}
+  fresh();count();
   busy=false;$('send').textContent='إرسال';$('send').removeAttribute('aria-busy')});
 $('again').addEventListener('click',()=>{$('done').hidden=true;$('form').hidden=false;$('name').focus()});
 }</script>

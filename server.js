@@ -3,6 +3,7 @@
 //   BREVO_API_KEY  مفتاح الإرسال. بدونه تعمل الصفحة ويختفي نموذج التواصل.
 //   CONTACT_TO     صندوق الاستقبال (الافتراضي admin@4u.ax)
 //   CONTACT_FROM   عنوان المرسل الموثّق في Brevo (الافتراضي admin@4u.ax)
+//   TURNSTILE_SECRET  المفتاح السري لتحقق Cloudflare Turnstile. بدونه يعمل النموذج بلا تحقق.
 'use strict';
 const http = require('node:http');
 const fs = require('node:fs');
@@ -12,11 +13,15 @@ const KEY = (process.env.BREVO_API_KEY || '').trim();
 const TO = (process.env.CONTACT_TO || 'admin@4u.ax').trim();
 const FROM = (process.env.CONTACT_FROM || 'admin@4u.ax').trim();
 const API = process.env.BREVO_API_BASE || 'https://api.brevo.com/v3';
+const TS_SECRET = (process.env.TURNSTILE_SECRET || '').trim();
+const TS_SITE = (process.env.TURNSTILE_SITE_KEY || '0x4AAAAAAG9MyRsc89eh2VXU').trim(); // عام، يظهر في الصفحة
+const TS_API = process.env.TURNSTILE_API || 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const PORT = Number(process.env.PORT) || 80;
 
 const page = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 const pageOn = page.replace('data-contact="off"', 'data-contact="on"');
-let ready = false;
+const pageTs = pageOn.replace('data-turnstile=""', `data-turnstile="${TS_SITE}"`);
+let ready = false, human = false;
 
 // النموذج يظهر فقط بعد أن يقبل Brevo المفتاح. الفحص من مورد Transactional email
 // لأن المفتاح المقيّد لا يصل إلى /account. ويتكرر يوميًا: يخفي النموذج إن أُلغي المفتاح،
@@ -33,20 +38,45 @@ async function checkKey() {
   setTimeout(checkKey, ready ? 24 * 60 * 60 * 1000 : 60 * 1000).unref();
 }
 
-const WINDOW = 10 * 60 * 1000, PER_IP = 5, TOTAL = 40;
-let hits = [];
-function limited(ip) {
+// التحقق من أن المرسل إنسان. يُفعّل بعد التأكد من صحة المفتاح السري، حتى لا يمنع مفتاح خاطئ كل الزوار.
+async function siteverify(token, ip) {
+  const r = await fetch(TS_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ secret: TS_SECRET, response: token, ...(ip && { remoteip: ip }) }), signal: AbortSignal.timeout(10000) });
+  return r.json();
+}
+async function checkTurnstile() {
+  if (!TS_SECRET) return console.log('turnstile: off (TURNSTILE_SECRET غير مضبوط)');
+  let known = false;
+  try {
+    const codes = (await siteverify('check'))['error-codes'] || [];
+    if (codes.some(c => /secret/.test(c))) { human = false; known = true; }
+    else if (codes.includes('invalid-input-response')) { human = true; known = true; }
+    console.log(`turnstile: ${human ? 'on' : 'off'}`, codes.join(','));
+  } catch (e) { console.log('turnstile: check failed', e.message); }
+  if (!known) setTimeout(checkTurnstile, 60 * 1000).unref();
+}
+
+// الحدود: محاولات كل زائر، ثم ما يُرسل فعلًا من الموقع كله (كل 10 دقائق وكل 24 ساعة).
+const MIN10 = 10 * 60 * 1000, DAY = 24 * 60 * 60 * 1000, PER_IP = 5, TOTAL = 40, PER_DAY = 100;
+let tries = [], sent = [];
+function tooMany(ip) {
   const now = Date.now();
-  hits = hits.filter(h => now - h.t < WINDOW);
-  if (hits.length >= TOTAL || hits.filter(h => h.ip === ip).length >= PER_IP) return true;
-  hits.push({ ip, t: now });
+  tries = tries.filter(h => now - h.t < MIN10);
+  if (tries.filter(h => h.ip === ip).length >= PER_IP) return true;
+  tries.push({ ip, t: now });
+  return false;
+}
+function siteFull() {
+  const now = Date.now();
+  sent = sent.filter(t => now - t < DAY);
+  if (sent.length >= PER_DAY || sent.filter(t => now - t < MIN10).length >= TOTAL) return true;
+  sent.push(now);
   return false;
 }
 
 const HEAD = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
-  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
 };
 function send(res, status, body, type = 'application/json; charset=utf-8', extra = {}) {
   res.writeHead(status, { ...HEAD, 'Content-Type': type, 'Cache-Control': 'no-cache', ...extra });
@@ -106,7 +136,14 @@ async function contact(req, res) {
   if (text(d.website, 200)) return send(res, 200, { ok: true });
   const name = text(d.name, 100).replace(/[\r\n\t]+/g, ' '), email = text(d.email, 200), message = text(d.message, 4000);
   if (!name || !message || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]{2,}$/.test(email)) return send(res, 400, { error: 'fields' });
-  if (limited(req.headers['cf-connecting-ip'] || req.socket.remoteAddress)) return send(res, 429, { error: 'limit' });
+  const cf = req.headers['cf-connecting-ip'];
+  if (tooMany(cf || req.socket.remoteAddress)) return send(res, 429, { error: 'limit' });
+  if (human) {
+    let v;
+    try { v = await siteverify(text(d.token, 2048) || 'none', cf); } catch (e) { console.error('turnstile:', e.message); return send(res, 503, { error: 'verify' }); }
+    if (!v.success) { console.log('turnstile: rejected', (v['error-codes'] || []).join(',')); return send(res, 403, { error: 'human' }); }
+  }
+  if (siteFull()) { console.error('contact: site limit reached'); return send(res, 429, { error: 'full' }); }
   try {
     const r = await fetch(API + '/smtp/email', {
       method: 'POST',
@@ -131,7 +168,7 @@ else http.createServer((req, res) => {
   if (p === '/healthz') return send(res, 200, 'ok', 'text/plain');
   if (p === '/api/contact') return req.method === 'POST' ? contact(req, res).catch(e => { console.error(e); if (!res.headersSent) send(res, 500, { error: 'server' }); }) : send(res, 405, { error: 'method' }, undefined, { Allow: 'POST' });
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { error: 'method' });
-  if (p === '/' || p === '/index.html') return send(res, 200, ready ? pageOn : page, 'text/html; charset=utf-8');
+  if (p === '/' || p === '/index.html') return send(res, 200, ready ? (human ? pageTs : pageOn) : page, 'text/html; charset=utf-8');
   send(res, 404, 'الصفحة غير موجودة', 'text/plain; charset=utf-8');
-}).listen(PORT, () => { console.log('listening', PORT); checkKey(); });
+}).listen(PORT, () => { console.log('listening', PORT); checkKey(); checkTurnstile(); });
 process.on('SIGTERM', () => process.exit(0));
