@@ -43,6 +43,7 @@ async function siteverify(token, ip) {
   const r = await fetch(TS_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ secret: TS_SECRET, response: token, ...(ip && { remoteip: ip }) }), signal: AbortSignal.timeout(10000) });
   return r.json();
 }
+let tsState = TS_SECRET ? 'checking' : 'missing';
 async function checkTurnstile() {
   if (!TS_SECRET) return console.log('turnstile: off (TURNSTILE_SECRET غير مضبوط)');
   let known = false;
@@ -50,8 +51,9 @@ async function checkTurnstile() {
     const codes = (await siteverify('check'))['error-codes'] || [];
     if (codes.some(c => /secret/.test(c))) { human = false; known = true; }
     else if (codes.includes('invalid-input-response')) { human = true; known = true; }
+    tsState = human ? 'on' : codes.join(',') || 'unknown';
     console.log(`turnstile: ${human ? 'on' : 'off'}`, codes.join(','));
-  } catch (e) { console.log('turnstile: check failed', e.message); }
+  } catch (e) { tsState = 'unreachable'; console.log('turnstile: check failed', e.message); }
   if (!known) setTimeout(checkTurnstile, 60 * 1000).unref();
 }
 
@@ -166,6 +168,7 @@ if (require.main !== module) module.exports = { mail };
 else http.createServer((req, res) => {
   const p = (req.url || '/').split('?')[0];
   if (p === '/healthz') return send(res, 200, 'ok', 'text/plain');
+  if (p === '/status') return send(res, 200, { contact: ready ? 'on' : 'off', turnstile: tsState }); // حالة فقط، بلا مفاتيح
   if (p === '/api/contact') return req.method === 'POST' ? contact(req, res).catch(e => { console.error(e); if (!res.headersSent) send(res, 500, { error: 'server' }); }) : send(res, 405, { error: 'method' }, undefined, { Allow: 'POST' });
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { error: 'method' });
   if (p === '/' || p === '/index.html') return send(res, 200, ready ? (human ? pageTs : pageOn) : page, 'text/html; charset=utf-8');
