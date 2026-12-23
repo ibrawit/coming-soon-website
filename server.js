@@ -8,6 +8,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
+const net = require('node:net');
 
 const KEY = (process.env.BREVO_API_KEY || '').trim();
 const TO = (process.env.CONTACT_TO || 'admin@4u.ax').trim();
@@ -43,7 +44,6 @@ async function siteverify(token, ip) {
   const r = await fetch(TS_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ secret: TS_SECRET, response: token, ...(ip && { remoteip: ip }) }), signal: AbortSignal.timeout(10000) });
   return r.json();
 }
-let tsState = TS_SECRET ? 'checking' : 'missing';
 async function checkTurnstile() {
   if (!TS_SECRET) return console.log('turnstile: off (TURNSTILE_SECRET غير مضبوط)');
   let known = false;
@@ -51,20 +51,35 @@ async function checkTurnstile() {
     const codes = (await siteverify('check'))['error-codes'] || [];
     if (codes.some(c => /secret/.test(c))) { human = false; known = true; }
     else if (codes.includes('invalid-input-response')) { human = true; known = true; }
-    tsState = human ? 'on' : codes.join(',') || 'unknown';
     console.log(`turnstile: ${human ? 'on' : 'off'}`, codes.join(','));
-  } catch (e) { tsState = 'unreachable'; console.log('turnstile: check failed', e.message); }
+  } catch (e) { console.log('turnstile: check failed', e.message); }
   if (!known) setTimeout(checkTurnstile, 60 * 1000).unref();
 }
 
 // الحدود: محاولات كل زائر، ثم ما يُرسل فعلًا من الموقع كله (كل 10 دقائق وكل 24 ساعة).
 const MIN10 = 10 * 60 * 1000, DAY = 24 * 60 * 60 * 1000, PER_IP = 5, TOTAL = 40, PER_DAY = 100;
 let tries = [], sent = [];
+
+// عنوان الزائر: ترويسة Cloudflare تُصدَّق فقط إن جاء الاتصال من Cloudflare فعلًا.
+// من يصل إلى الخادم مباشرة يُحسب بعنوانه الحقيقي مهما كتب في الترويسة. القائمة: cloudflare.com/ips
+const CF = new net.BlockList();
+for (const c of '173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22'.split(' ')) CF.addSubnet(c.split('/')[0], +c.split('/')[1], 'ipv4');
+for (const c of '2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32'.split(' ')) CF.addSubnet(c.split('/')[0], +c.split('/')[1], 'ipv6');
+const LOCAL = new net.BlockList();
+for (const c of ['10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', '127.0.0.0/8']) LOCAL.addSubnet(c.split('/')[0], +c.split('/')[1], 'ipv4');
+for (const c of ['::1/128', 'fc00::/7', 'fe80::/10']) LOCAL.addSubnet(c.split('/')[0], +c.split('/')[1], 'ipv6');
+function visitor(req) {
+  const peer = String(req.headers['x-real-ip'] || req.socket.remoteAddress || '').trim().replace(/^::ffff:/i, '');
+  const v = net.isIP(peer), cf = String(req.headers['cf-connecting-ip'] || '').trim();
+  const trusted = v && [CF, LOCAL].some(l => l.check(peer, v === 6 ? 'ipv6' : 'ipv4'));
+  return trusted && net.isIP(cf) ? cf : peer;
+}
 function tooMany(ip) {
   const now = Date.now();
   tries = tries.filter(h => now - h.t < MIN10);
   if (tries.filter(h => h.ip === ip).length >= PER_IP) return true;
   tries.push({ ip, t: now });
+  if (tries.length > 5000) tries.shift();
   return false;
 }
 function siteFull() {
@@ -87,10 +102,15 @@ function send(res, status, body, type = 'application/json; charset=utf-8', extra
 function readBody(req, max = 32768) {
   return new Promise((ok, no) => {
     const parts = []; let n = 0;
-    req.on('data', c => { n += c.length; if (n <= max) parts.push(c); });
-    req.on('end', () => n > max ? no(new Error('too large')) : ok(Buffer.concat(parts).toString('utf8')));
+    req.on('data', c => { n += c.length; if (n > max) { req.pause(); no(new Error('too large')); } else parts.push(c); });
+    req.on('end', () => ok(Buffer.concat(parts).toString('utf8')));
     req.on('error', no);
   });
+}
+// يرد ثم يقطع الاتصال، فلا يستقبل الخادم بقية طلب ضخم.
+function drop(req, res) {
+  res.on('finish', () => req.destroy());
+  send(res, 413, { error: 'large' }, undefined, { Connection: 'close' });
 }
 const text = (v, max) => typeof v === 'string' ? v.trim().slice(0, max) : '';
 
@@ -128,21 +148,22 @@ ${row('الوقت', at)}
 }
 
 async function contact(req, res) {
+  if (Number(req.headers['content-length']) > 32768) return drop(req, res);
   if (!ready) return send(res, 503, { error: 'off' });
   let from = '';
   try { from = new URL(req.headers.origin).host; } catch {}
   if (from !== req.headers.host || !/^application\/json/i.test(req.headers['content-type'] || '')) return send(res, 403, { error: 'origin' });
   let d;
-  try { d = JSON.parse(await readBody(req)); } catch { return send(res, 400, { error: 'body' }); }
+  try { d = JSON.parse(await readBody(req)); } catch (e) { return e.message === 'too large' ? drop(req, res) : send(res, 400, { error: 'body' }); }
   if (!d || typeof d !== 'object') return send(res, 400, { error: 'body' });
   if (text(d.website, 200)) return send(res, 200, { ok: true });
   const name = text(d.name, 100).replace(/[\r\n\t]+/g, ' '), email = text(d.email, 200), message = text(d.message, 4000);
   if (!name || !message || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]{2,}$/.test(email)) return send(res, 400, { error: 'fields' });
-  const cf = req.headers['cf-connecting-ip'];
-  if (tooMany(cf || req.socket.remoteAddress)) return send(res, 429, { error: 'limit' });
+  const ip = visitor(req);
+  if (tooMany(ip)) return send(res, 429, { error: 'limit' });
   if (human) {
     let v;
-    try { v = await siteverify(text(d.token, 2048) || 'none', cf); } catch (e) { console.error('turnstile:', e.message); return send(res, 503, { error: 'verify' }); }
+    try { v = await siteverify(text(d.token, 2048) || 'none', net.isIP(ip) ? ip : undefined); } catch (e) { console.error('turnstile:', e.message); return send(res, 503, { error: 'verify' }); }
     if (!v.success) { console.log('turnstile: rejected', (v['error-codes'] || []).join(',')); return send(res, 403, { error: 'human' }); }
   }
   if (siteFull()) { console.error('contact: site limit reached'); return send(res, 429, { error: 'full' }); }
@@ -168,7 +189,6 @@ if (require.main !== module) module.exports = { mail };
 else http.createServer((req, res) => {
   const p = (req.url || '/').split('?')[0];
   if (p === '/healthz') return send(res, 200, 'ok', 'text/plain');
-  if (p === '/status') return send(res, 200, { contact: ready ? 'on' : 'off', turnstile: tsState }); // حالة فقط، بلا مفاتيح
   if (p === '/api/contact') return req.method === 'POST' ? contact(req, res).catch(e => { console.error(e); if (!res.headersSent) send(res, 500, { error: 'server' }); }) : send(res, 405, { error: 'method' }, undefined, { Allow: 'POST' });
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { error: 'method' });
   if (p === '/' || p === '/index.html') return send(res, 200, ready ? (human ? pageTs : pageOn) : page, 'text/html; charset=utf-8');
