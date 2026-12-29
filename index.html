@@ -24,6 +24,7 @@ svg{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-lin
 .ic{display:none}
 strong{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:16px;line-height:1.45;font-weight:600}.aw strong{font-size:22px}
 strong::after{content:"";flex:none;width:.95em;height:.95em;background:currentColor;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 13L3 3M3 11V3h8'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:var(--m);mask:var(--m)}
+[dir=ltr] strong::after{transform:scaleX(-1)}
 small{display:block;font-size:14px;line-height:1.6;color:var(--sub)}
 footer{margin-top:auto;padding-block:26px;text-align:center;font-size:14px;color:var(--sub)}
 @media(min-width:720px){nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}nav .aw{grid-column:span 2;grid-row:span 2;padding:24px}.aw .art{height:auto;flex:1;min-height:190px}.aw strong{font-size:26px}}
@@ -70,27 +71,27 @@ input:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 99p
 </style>
 </head>
 <body>
-<header><div class="logo">4U</div><button id="lang" type="button" lang="en" hidden>English</button></header>
+<header><div class="logo">4U</div><button id="lang" type="button" lang="en">English</button></header>
 <main class="w" id="v-services"><nav aria-label="الخدمات">
-<a class="aw" href="https://aw.4u.ax"><svg class="art" viewBox="0 0 340 170" aria-hidden="true"><path class="b" d="M10 158h320"/><rect class="f" x="22" y="112" width="26" height="40" rx="8"/><rect class="f" x="62" y="92" width="26" height="60" rx="8"/><rect class="f" x="102" y="102" width="26" height="50" rx="8"/><rect class="f" x="142" y="74" width="26" height="78" rx="8"/><rect class="f" x="182" y="84" width="26" height="68" rx="8"/><rect class="f" x="222" y="54" width="26" height="98" rx="8"/><rect class="f" x="302" y="68" width="26" height="84" rx="8"/><rect class="s" x="262" y="30" width="26" height="122" rx="8"/><path d="M35 92l40-20 40 10 40-28 40 10 40-30 40-20"/><circle class="s" cx="275" cy="14" r="6"/></svg><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-6M12 19V5M19 19v-9"/></svg></i><span class="t"><strong>مساحة العمل الأكاديمية</strong><small>مجموعة أدوات تحليلية للشأن الأكاديمي</small></span></a>
-<a class="ai" href="https://ai.4u.ax"><svg class="art" viewBox="0 0 150 104" aria-hidden="true"><rect class="p" x="8" y="12" width="92" height="34" rx="15"/><path class="b" d="M24 29h44" stroke-width="5"/><rect class="s" x="42" y="56" width="100" height="36" rx="16"/><path class="o" d="M60 74h38" stroke-width="5" opacity=".55"/><path class="n" d="M122 63l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></svg><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l1.900 5.100L18 11l-5.100 1.900L11 18l-1.900-5.100L4 11l5.100-1.900zM18.500 15.500v5M16 18h5"/></svg></i><span class="t"><strong>الذكاء الاصطناعي</strong><small>أبرز نماذج الذكاء الاصطناعي في صفحة واحدة</small></span></a>
-<a class="n8n" href="https://n8n.4u.ax"><svg class="art" viewBox="0 0 150 104" aria-hidden="true"><path d="M42 52h16c22 0 14-28 38-28h10M58 52c22 0 14 28 38 28h10"/><rect class="s" x="8" y="35" width="36" height="34" rx="11"/><path class="n" d="M28 41l-9 13h6l-2 9 10-13h-7z"/><rect class="p" x="106" y="8" width="36" height="32" rx="11"/><rect class="p" x="106" y="64" width="36" height="32" rx="11"/><path d="M117 24l5 5 9-10M117 80l5 5 9-10"/></svg><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 9-12h-6z"/></svg></i><span class="t"><strong>الأتمتة</strong><small>إنجاز المهام المتكررة تلقائيًا</small></span></a>
-<a class="apps" href="https://apps.4u.ax"><svg class="art" viewBox="0 0 150 104" aria-hidden="true"><rect class="p" x="12" y="10" width="38" height="38" rx="12"/><rect class="s" x="56" y="10" width="38" height="38" rx="12"/><rect class="f" x="100" y="10" width="38" height="38" rx="12"/><rect class="f" x="12" y="56" width="38" height="38" rx="12"/><rect class="p" x="56" y="56" width="38" height="38" rx="12"/><rect class="p" x="100" y="56" width="38" height="38" rx="12"/><path class="o" d="M69 35l12-12M71 23h10v10"/></svg><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.800"/></svg></i><span class="t"><strong>التطبيقات</strong><small>تطبيقات <bdi>4U</bdi> الأخرى</small></span></a>
-<a class="vpn" href="https://vpn.4u.ax"><svg class="art" viewBox="0 0 150 104" aria-hidden="true"><circle class="p" cx="75" cy="52" r="48"/><circle class="f" cx="75" cy="52" r="36"/><path d="M4 52h20M126 52h20" stroke-dasharray="1 8"/><path class="s" d="M75 24l22 8v17c0 14-9 24-22 30-13-6-22-16-22-30V32z"/><path class="o" d="M66 51l7 7 12-14" stroke-width="3.500"/></svg><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.500 2.800v5.700c0 4.300-3.100 7.600-7.500 9.200-4.400-1.600-7.500-4.900-7.500-9.200V5.800zM8.800 12l2.300 2.300 4.200-4.700"/></svg></i><span class="t"><strong>الاتصال الآمن</strong><small>إدارة الشبكة الخاصة <bdi>VPN</bdi></small></span></a>
+<a class="aw" href="https://aw.4u.ax"><svg class="art" viewBox="0 0 340 170" aria-hidden="true"><path class="b" d="M10 158h320"/><rect class="f" x="22" y="112" width="26" height="40" rx="8"/><rect class="f" x="62" y="92" width="26" height="60" rx="8"/><rect class="f" x="102" y="102" width="26" height="50" rx="8"/><rect class="f" x="142" y="74" width="26" height="78" rx="8"/><rect class="f" x="182" y="84" width="26" height="68" rx="8"/><rect class="f" x="222" y="54" width="26" height="98" rx="8"/><rect class="f" x="302" y="68" width="26" height="84" rx="8"/><rect class="s" x="262" y="30" width="26" height="122" rx="8"/><path d="M35 92l40-20 40 10 40-28 40 10 40-30 40-20"/><circle class="s" cx="275" cy="14" r="6"/></svg><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-6M12 19V5M19 19v-9"/></svg></i><span class="t"><strong data-en="Academic Workspace">مساحة العمل الأكاديمية</strong><small data-en="Analytical tools for academic affairs">مجموعة أدوات تحليلية للشأن الأكاديمي</small></span></a>
+<a class="ai" href="https://ai.4u.ax"><svg class="art" viewBox="0 0 150 104" aria-hidden="true"><rect class="p" x="8" y="12" width="92" height="34" rx="15"/><path class="b" d="M24 29h44" stroke-width="5"/><rect class="s" x="42" y="56" width="100" height="36" rx="16"/><path class="o" d="M60 74h38" stroke-width="5" opacity=".55"/><path class="n" d="M122 63l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></svg><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l1.900 5.100L18 11l-5.100 1.900L11 18l-1.900-5.100L4 11l5.100-1.900zM18.500 15.500v5M16 18h5"/></svg></i><span class="t"><strong data-en="AI">الذكاء الاصطناعي</strong><small data-en="Leading AI models on one page">أبرز نماذج الذكاء الاصطناعي في صفحة واحدة</small></span></a>
+<a class="n8n" href="https://n8n.4u.ax"><svg class="art" viewBox="0 0 150 104" aria-hidden="true"><path d="M42 52h16c22 0 14-28 38-28h10M58 52c22 0 14 28 38 28h10"/><rect class="s" x="8" y="35" width="36" height="34" rx="11"/><path class="n" d="M28 41l-9 13h6l-2 9 10-13h-7z"/><rect class="p" x="106" y="8" width="36" height="32" rx="11"/><rect class="p" x="106" y="64" width="36" height="32" rx="11"/><path d="M117 24l5 5 9-10M117 80l5 5 9-10"/></svg><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 9-12h-6z"/></svg></i><span class="t"><strong data-en="Automation">الأتمتة</strong><small data-en="Repetitive tasks done automatically">إنجاز المهام المتكررة تلقائيًا</small></span></a>
+<a class="apps" href="https://apps.4u.ax"><svg class="art" viewBox="0 0 150 104" aria-hidden="true"><rect class="p" x="12" y="10" width="38" height="38" rx="12"/><rect class="s" x="56" y="10" width="38" height="38" rx="12"/><rect class="f" x="100" y="10" width="38" height="38" rx="12"/><rect class="f" x="12" y="56" width="38" height="38" rx="12"/><rect class="p" x="56" y="56" width="38" height="38" rx="12"/><rect class="p" x="100" y="56" width="38" height="38" rx="12"/><path class="o" d="M69 35l12-12M71 23h10v10"/></svg><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.800"/></svg></i><span class="t"><strong data-en="Apps">التطبيقات</strong><small data-en="Other 4U apps">تطبيقات <bdi>4U</bdi> الأخرى</small></span></a>
+<a class="vpn" href="https://vpn.4u.ax"><svg class="art" viewBox="0 0 150 104" aria-hidden="true"><circle class="p" cx="75" cy="52" r="48"/><circle class="f" cx="75" cy="52" r="36"/><path d="M4 52h20M126 52h20" stroke-dasharray="1 8"/><path class="s" d="M75 24l22 8v17c0 14-9 24-22 30-13-6-22-16-22-30V32z"/><path class="o" d="M66 51l7 7 12-14" stroke-width="3.500"/></svg><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.500 2.800v5.700c0 4.300-3.100 7.600-7.500 9.200-4.400-1.600-7.500-4.900-7.500-9.200V5.800zM8.800 12l2.300 2.300 4.200-4.700"/></svg></i><span class="t"><strong data-en="Secure access">الاتصال الآمن</strong><small data-en="Private network (VPN) management">إدارة الشبكة الخاصة <bdi>VPN</bdi></small></span></a>
 </nav></main>
 <main class="w" id="v-contact" hidden><div>
 <form id="form" novalidate>
-<h1 tabindex="-1">تواصل معي</h1>
+<h1 tabindex="-1" data-en="Contact me">تواصل معي</h1>
 <div class="two">
-<div><label for="name">الاسم</label><input id="name" name="name" autocomplete="name" maxlength="100" aria-describedby="e-name"><p class="er" id="e-name"></p></div>
-<div><label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" dir="ltr" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="e-email"><p class="er" id="e-email"></p></div>
+<div><label for="name" data-en="Name">الاسم</label><input id="name" name="name" autocomplete="name" maxlength="100" aria-describedby="e-name"><p class="er" id="e-name"></p></div>
+<div><label for="email" data-en="Email">البريد الإلكتروني</label><input id="email" name="email" type="email" dir="ltr" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="e-email"><p class="er" id="e-email"></p></div>
 </div>
-<label for="message">الرسالة</label><textarea id="message" name="message" maxlength="4000" aria-describedby="e-message"></textarea><p class="er" id="e-message"></p><p id="count" aria-live="polite"></p>
-<div class="hp" aria-hidden="true"><label for="website">اترك هذا الحقل فارغًا</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<label for="message" data-en="Message">الرسالة</label><textarea id="message" name="message" maxlength="4000" aria-describedby="e-message"></textarea><p class="er" id="e-message"></p><p id="count" aria-live="polite"></p>
+<div class="hp" aria-hidden="true"><label for="website" data-en="Leave this field empty">اترك هذا الحقل فارغًا</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
 <div id="ts"></div>
-<button class="btn" id="send">إرسال</button><p id="fail" role="alert"></p>
+<button class="btn" id="send" data-en="Send">إرسال</button><p id="fail" role="alert"></p>
 </form>
-<div id="done" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M7.500 12.300l3 3 6-6.500"/></svg><h1 tabindex="-1">وصلتني رسالتك</h1><p id="donetext">شكرًا لك، سأرد عليك عبر بريدك.</p><button class="btn" id="again" type="button">رسالة جديدة</button></div>
+<div id="done" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M7.500 12.300l3 3 6-6.500"/></svg><h1 tabindex="-1" data-en="Message received">وصلتني رسالتك</h1><p id="donetext" data-en="Thank you. I will reply to you by email.">شكرًا لك، سأرد عليك عبر بريدك.</p><button class="btn" id="again" type="button" data-en="New message">رسالة جديدة</button></div>
 </div></main>
 <main class="w" id="v-about" hidden>
 <article data-l="ar" lang="ar" dir="rtl"><section class="story"><svg class="flow" viewBox="0 0 330 84" aria-hidden="true"><path class="b" d="M10 78h150"/><g class="f"><circle cx="318" cy="22" r="4"/><circle cx="296" cy="60" r="5"/><circle cx="306" cy="42" r="3"/><circle cx="276" cy="14" r="5"/><circle cx="280" cy="38" r="4"/><circle cx="262" cy="66" r="4"/><circle cx="252" cy="28" r="4"/><circle cx="240" cy="50" r="5"/><circle cx="226" cy="18" r="3"/><circle cx="222" cy="66" r="4"/><circle cx="206" cy="36" r="4"/><circle cx="196" cy="56" r="4"/><circle cx="182" cy="46" r="4"/><circle cx="182" cy="64" r="4"/><rect x="142" y="54" width="18" height="24" rx="6"/><rect x="112" y="44" width="18" height="34" rx="6"/><rect x="82" y="50" width="18" height="28" rx="6"/><rect x="52" y="32" width="18" height="46" rx="6"/></g><rect class="v" x="20" y="16" width="20" height="62" rx="6"/><path d="M151 44l-30-10-30 6-30-18-28-14"/><circle class="v" cx="31" cy="7" r="5"/></svg>
@@ -112,55 +113,63 @@ input:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 99p
 const $=i=>document.getElementById(i),F=['name','email','message'],K='4u.contact';
 const root=document.documentElement,paths=root.dataset.paths==='on';
 const views={services:$('v-services'),about:$('v-about'),contact:$('v-contact')};
-const TITLE={ar:'لماذا 4U؟',en:'Why 4U?'};
-const lang=()=>/^#(about-)?en$/.test(location.hash)?'en':'ar';
-const url=(v,l='ar')=>paths?(v==='about'?'/about'+(l==='en'?'#en':''):v==='contact'?'/#contact':'/'):'#'+v+(l==='en'?'-en':'');
-const where=()=>paths&&/^\/about\/?$/.test(location.pathname)||/^#about/.test(location.hash)?'about':location.hash==='#contact'&&root.dataset.contact==='on'?'contact':'services';
-const label=e=>{e.dataset.ar??=e.textContent;return e.dataset};
-const route=focus=>{const v=where(),l=v==='about'?lang():'ar';
+const TITLE={services:{ar:'بوابة 4U',en:'4U'},about:{ar:'لماذا 4U؟',en:'Why 4U?'},contact:{ar:'تواصل معي | 4U',en:'Contact me | 4U'}};
+const NAV={ar:['الخدمات','التنقل'],en:['Services','Navigation']};
+let L;try{L=localStorage.getItem('4u.lang')}catch{}
+const keep=l=>{L=l;try{localStorage.setItem('4u.lang',l)}catch{}};
+const lang=()=>/(^#|-)en$/.test(location.hash)?'en':L==='en'?'en':'ar';
+const say=(ar,en)=>root.lang==='en'?en:ar;
+const url=(v,l)=>{const e=l==='en';return paths?(v==='about'?'/about'+(e?'#en':''):v==='contact'?'/#contact'+(e?'-en':''):'/'+(e?'#en':'')):'#'+v+(e?'-en':'')};
+const where=()=>paths&&/^\/about\/?$/.test(location.pathname)||/^#about/.test(location.hash)?'about':/^#contact/.test(location.hash)&&root.dataset.contact==='on'?'contact':'services';
+const route=focus=>{const v=where(),l=lang(),turned=root.lang!==l;
+  root.lang=l;root.dir=l==='en'?'ltr':'rtl';
   for(const k in views)views[k].hidden=k!==v;
   document.querySelectorAll('[data-l]').forEach(a=>a.hidden=a.dataset.l!==l);
-  document.querySelectorAll('#bar span').forEach(e=>e.textContent=label(e)[l]);
-  root.lang=l;$('foot').dir=$('bar').dir=l==='en'?'ltr':'rtl';
+  document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.ar??=e.innerHTML;e.innerHTML=e.dataset[l]});
+  document.querySelector('nav').setAttribute('aria-label',NAV[l][0]);$('bar').setAttribute('aria-label',NAV[l][1]);
   $('own').textContent=l==='en'?'Ibrahim Alghamdi':'إبراهيم الغامدي';
-  $('lang').hidden=v!=='about';$('lang').textContent=l==='en'?'العربية':'English';$('lang').lang=l==='en'?'ar':'en';
-  document.title=v==='about'?TITLE[l]:v==='contact'?'تواصل معي | 4U':'بوابة 4U';
+  $('lang').textContent=l==='en'?'العربية':'English';$('lang').lang=l==='en'?'ar':'en';
+  document.title=TITLE[v][l];
   document.querySelectorAll('#bar a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(turned)setTimeout(()=>translated());
   if(v==='contact')setTimeout(()=>human());
+  if(l==='en'&&!/en$/.test(location.hash))history.replaceState(null,'',url(v,l));
   scrollTo(0,0);if(focus&&v!=='services')views[v].querySelector('article:not([hidden]) h1,form:not([hidden]) h1,div:not([hidden])>h1')?.focus({preventScroll:true})};
 const go=(v,l)=>{history.pushState(null,'',url(v,l));route(true)};
-document.querySelectorAll('#bar a').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const v=a.hash.slice(1);v===where()?scrollTo(0,0):go(v)}));
-$('lang').addEventListener('click',()=>{history.replaceState(null,'',url('about',lang()==='en'?'ar':'en'));route()});
+document.querySelectorAll('#bar a').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const v=a.hash.slice(1);v===where()?scrollTo(0,0):go(v,root.lang)}));
+$('lang').addEventListener('click',()=>{const l=root.lang==='en'?'ar':'en';keep(l);history.replaceState(null,'',url(where(),l));route()});
 addEventListener('popstate',()=>route(true));route();
 const save=()=>{try{sessionStorage.setItem(K,JSON.stringify(F.map(i=>$(i).value)))}catch{}};
 try{(JSON.parse(sessionStorage.getItem(K))||[]).forEach((v,i)=>$(F[i]).value=v)}catch{}
-const count=()=>{const l=$('message').maxLength-$('message').value.length;$('count').textContent=l<=500?'الأحرف المتبقية: '+l:''};
+const count=()=>{const l=$('message').maxLength-$('message').value.length;$('count').textContent=l<=500?say('الأحرف المتبقية: ','Characters left: ')+l:''};
 $('message').addEventListener('input',count);count();
 const site=document.documentElement.dataset.turnstile;let token='',wid,asked=false;
 const human=()=>{if(!site||asked)return;asked=true;
-  window.tsReady=()=>{wid=turnstile.render('#ts',{sitekey:site,theme:'dark',language:'ar',size:'flexible',callback:t=>{token=t;$('fail').textContent=''},'expired-callback':()=>token='','error-callback':()=>{token=''}})};
+  window.tsReady=()=>{wid=turnstile.render('#ts',{sitekey:site,theme:'dark',language:root.lang,size:'flexible',callback:t=>{token=t;$('fail').textContent=''},'expired-callback':()=>token='','error-callback':()=>{token=''}})};
   const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tsReady';s.async=true;
-  s.onerror=()=>{asked=false;s.remove();$('fail').textContent='تعذّر تحميل التحقق. تأكد من اتصالك ثم حدّث الصفحة.'};document.head.append(s)};
+  s.onerror=()=>{asked=false;s.remove();$('fail').textContent=say('تعذّر تحميل التحقق. تأكد من اتصالك ثم حدّث الصفحة.','The verification could not load. Check your connection, then refresh the page.')};document.head.append(s)};
 const fresh=()=>{token='';if(wid!==undefined)turnstile.reset(wid)};
-const MSG={limit:'أرسلت عدة رسائل خلال وقت قصير. انتظر عشر دقائق ثم حاول مرة أخرى.',full:'وصل النموذج إلى حدّه من الرسائل حاليًا، ونص رسالتك محفوظ هنا. حاول لاحقًا.',human:'لم يكتمل التحقق من أنك إنسان. انتظر علامة التحقق ثم أعد الإرسال، أو حدّث الصفحة.'};
+const MSG={limit:['أرسلت عدة رسائل خلال وقت قصير. انتظر عشر دقائق ثم حاول مرة أخرى.','You have sent several messages in a short time. Wait ten minutes, then try again.'],full:['وصل النموذج إلى حدّه من الرسائل حاليًا، ونص رسالتك محفوظ هنا. حاول لاحقًا.','The form has reached its message limit for now. Your text is saved here. Please try again later.'],human:['لم يكتمل التحقق من أنك إنسان. انتظر علامة التحقق ثم أعد الإرسال، أو حدّث الصفحة.','The check that you are human is not complete. Wait for the check mark and send again, or refresh the page.']};
+// عند تبديل اللغة: تُمسح التنبيهات القديمة ويُعاد رسم خانة التحقق بلغتها.
+const translated=()=>{F.forEach(i=>mark(i,''));$('fail').textContent='';count();if(wid!==undefined){turnstile.remove(wid);token='';wid=undefined;window.tsReady()}};
 const bad=i=>{const v=$(i).value.trim();
-  if(i==='name')return v?'':'اكتب اسمك';
-  if(i==='email')return !v?'اكتب بريدك لأتمكن من الرد عليك':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'تأكد من كتابة البريد، مثل name@example.com';
-  return v?'':'اكتب رسالتك'};
+  if(i==='name')return v?'':say('اكتب اسمك','Enter your name');
+  if(i==='email')return !v?say('اكتب بريدك لأتمكن من الرد عليك','Enter your email so I can reply'):/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':say('تأكد من كتابة البريد، مثل name@example.com','Check the email address, for example name@example.com');
+  return v?'':say('اكتب رسالتك','Write your message')};
 const mark=(i,m)=>{$('e-'+i).textContent=m;m?$(i).setAttribute('aria-invalid','true'):$(i).removeAttribute('aria-invalid')};
 F.forEach(i=>{$(i).addEventListener('input',()=>{save();mark(i,'')});
   $(i).addEventListener('focus',()=>document.body.classList.add('typing'));$(i).addEventListener('blur',()=>document.body.classList.remove('typing'))});
 let busy=false;
 $('form').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;$('fail').textContent='';
   let first;F.forEach(i=>{const m=bad(i);mark(i,m);if(m&&!first)first=i});if(first)return $(first).focus();
-  if(site&&!token){$('fail').textContent=MSG.human;return}
-  busy=true;$('send').textContent='جارٍ الإرسال…';$('send').setAttribute('aria-busy','true');
+  if(site&&!token){$('fail').textContent=say(...MSG.human);return}
+  busy=true;$('send').textContent=say('جارٍ الإرسال…','Sending…');$('send').setAttribute('aria-busy','true');
   try{
     const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries([...F.concat('website').map(i=>[i,$(i).value.trim()]),['token',token]]))});if(!r.ok)throw (await r.json().catch(()=>({}))).error;
     $('form').reset();save();$('form').hidden=true;$('done').hidden=false;$('done').querySelector('h1').focus();
-  }catch(x){$('fail').textContent=MSG[x]||'تعذّر إرسال الرسالة، ونصّها ما زال محفوظًا هنا. حاول مرة أخرى بعد قليل.'}
+  }catch(x){$('fail').textContent=say(...(MSG[x]||['تعذّر إرسال الرسالة، ونصّها ما زال محفوظًا هنا. حاول مرة أخرى بعد قليل.','The message could not be sent. Your text is still saved here. Please try again shortly.']))}
   fresh();count();
-  busy=false;$('send').textContent='إرسال';$('send').removeAttribute('aria-busy')});
+  busy=false;$('send').textContent=say('إرسال','Send');$('send').removeAttribute('aria-busy')});
 $('again').addEventListener('click',()=>{$('done').hidden=true;$('form').hidden=false;$('name').focus()});
 }</script>
 </body>
