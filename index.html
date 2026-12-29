@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-contact="off" data-turnstile="">
+<html lang="ar" dir="rtl" data-contact="off" data-turnstile="" data-paths="on">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,8 +12,8 @@
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.6 Alexandria,Tahoma,sans-serif;overflow-x:clip;padding-bottom:84px}
 .w{width:100%;max-width:1040px;margin-inline:auto;padding-inline:18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-header{padding-block:30px 24px;display:grid;place-items:center}
-.logo{display:grid;place-items:center;width:84px;height:84px;border-radius:26px;background:var(--solid);color:var(--on);font-weight:700;font-size:33px;direction:ltr}
+header{position:relative;padding-block:30px 24px;display:grid;place-items:center}
+.logo{position:relative;display:grid;place-items:center;width:84px;height:84px;border-radius:26px;background:var(--solid);color:var(--on);font-weight:700;font-size:33px;direction:ltr}
 nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 nav a{display:flex;flex-direction:column;padding:14px;border-radius:26px;color:inherit;text-decoration:none;transition:transform .18s}
 nav a:active{transform:scale(.98)}nav a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -38,11 +38,11 @@ nav a{--on:#0b0a1a;--solid:var(--g);background:#ffffff14;border:1px solid #fffff
 
 @media(min-width:720px){main{margin-block:auto}}
 @media(hover:hover){nav a:hover{transform:translateY(-3px)}}
-[hidden],[data-contact=off] #bar{display:none!important}
+[hidden],[data-contact=off] #bar [href='#contact']{display:none!important}
 #bar{position:fixed;z-index:9;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:99px;background:#000;border:1px solid #ffffff40;box-shadow:0 8px 26px #0006}
 #bar a{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:99px;color:#fff;font-weight:500;font-size:15px;white-space:nowrap;text-decoration:none}
 #bar svg{width:19px;height:19px;stroke:currentColor;stroke-width:2}#bar a[aria-current]{background:#fff;color:#000}#bar a:focus-visible{outline:3px solid #8fc0ff;outline-offset:2px}
-#contact{max-width:600px}#contact>div{padding:24px 20px;border-radius:28px;background:#ffffff14;border:1px solid #ffffff2e;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+#v-contact{max-width:600px}#v-contact>div{padding:24px 20px;border-radius:28px;background:#ffffff14;border:1px solid #ffffff2e;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 h1{margin:0 0 18px;font-size:30px;line-height:1.3;font-weight:700}h1:focus{outline:0}
 label{display:block;margin-bottom:6px;font-size:15px;font-weight:500}
 input,textarea{display:block;width:100%;min-height:52px;padding:12px 16px;border:1.5px solid #ffffff3d;border-radius:16px;background:#0b0a1a80;color:#fff;font:16px/1.7 Alexandria,Tahoma,sans-serif}
@@ -54,20 +54,31 @@ input:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 99p
 #count{margin:-6px 0 10px;font-size:14px;color:var(--sub)}#count:empty{display:none}#ts{min-height:65px;margin-bottom:14px}[data-turnstile=''] #ts{display:none}
 #fail{margin:14px 0 0;color:#ffb0b0;font-size:15px}#fail:empty{display:none}
 #done{text-align:center}#done svg{width:76px;height:76px;margin-bottom:14px;stroke:#74e3e6;stroke-width:1.6}#done p{margin:0 0 20px;color:var(--sub)}#done h1{margin-bottom:6px}
-@media(min-width:720px){#contact>div{padding:34px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(min-width:720px){#v-contact>div{padding:34px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 @media(max-width:719px){.typing #bar{display:none}}
+@media(max-width:479px){#bar{gap:2px}#bar a{gap:6px;padding:0 11px;font-size:14px}#bar svg{width:17px;height:17px}}
+@media(max-width:379px){#bar svg{display:none}#bar a{padding:0 14px}}
+#lang{position:absolute;top:18px;left:18px;min-height:44px;padding:0 17px;border:1px solid #ffffff4d;border-radius:99px;background:#0b0a1a80;color:#fff;font:500 14px Alexandria,Tahoma,sans-serif;cursor:pointer}#lang:focus-visible{outline:3px solid #b9a5ff;outline-offset:3px}
+#v-about{max-width:720px}
+.story{padding:20px 22px 24px;border-radius:28px;background:#ffffff14;border:1px solid #ffffff2e;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.flow{display:block;width:100%;height:72px;margin-bottom:12px}.flow .v{fill:#b9a5ff;stroke:none}[lang=en] .flow{transform:scaleX(-1)}
+.story h1{margin-bottom:10px;font-size:clamp(32px,8.500vw,44px);line-height:1.35}
+.story p{margin:0;font-size:16.5px;line-height:1.85;text-wrap:pretty}.story p+p{margin-top:12px}
+.me{padding:22px 22px 0}.me h2{margin:0 0 4px;font-size:18px;line-height:1.5;font-weight:600}.me h2 svg{width:19px;height:19px;margin-inline-end:8px;vertical-align:-3px;stroke:#b9a5ff;stroke-width:2}.me p{margin:0;font-size:16px;line-height:1.8;color:#d8d2f5;text-wrap:pretty}
+[lang=en] .story p,[lang=en] .me p{line-height:1.7}.nb{white-space:nowrap}
+@media(min-width:720px){.story{padding:28px 38px 34px}.story p{font-size:18px}.flow{height:92px}.me{padding-inline:38px}}
 </style>
 </head>
 <body>
-<header><div class="logo">4U</div></header>
-<main class="w" id="services"><nav aria-label="الخدمات">
+<header><div class="logo">4U</div><button id="lang" type="button" lang="en" hidden>English</button></header>
+<main class="w" id="v-services"><nav aria-label="الخدمات">
 <a class="aw" href="https://aw.4u.ax"><svg class="art" viewBox="0 0 340 170" aria-hidden="true"><path class="b" d="M10 158h320"/><rect class="f" x="22" y="112" width="26" height="40" rx="8"/><rect class="f" x="62" y="92" width="26" height="60" rx="8"/><rect class="f" x="102" y="102" width="26" height="50" rx="8"/><rect class="f" x="142" y="74" width="26" height="78" rx="8"/><rect class="f" x="182" y="84" width="26" height="68" rx="8"/><rect class="f" x="222" y="54" width="26" height="98" rx="8"/><rect class="f" x="302" y="68" width="26" height="84" rx="8"/><rect class="s" x="262" y="30" width="26" height="122" rx="8"/><path d="M35 92l40-20 40 10 40-28 40 10 40-30 40-20"/><circle class="s" cx="275" cy="14" r="6"/></svg><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-6M12 19V5M19 19v-9"/></svg></i><span class="t"><strong>مساحة العمل الأكاديمية</strong><small>مجموعة أدوات تحليلية للشأن الأكاديمي</small></span></a>
 <a class="ai" href="https://ai.4u.ax"><svg class="art" viewBox="0 0 150 104" aria-hidden="true"><rect class="p" x="8" y="12" width="92" height="34" rx="15"/><path class="b" d="M24 29h44" stroke-width="5"/><rect class="s" x="42" y="56" width="100" height="36" rx="16"/><path class="o" d="M60 74h38" stroke-width="5" opacity=".55"/><path class="n" d="M122 63l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></svg><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l1.900 5.100L18 11l-5.100 1.900L11 18l-1.900-5.100L4 11l5.100-1.900zM18.500 15.500v5M16 18h5"/></svg></i><span class="t"><strong>الذكاء الاصطناعي</strong><small>أبرز نماذج الذكاء الاصطناعي في صفحة واحدة</small></span></a>
 <a class="n8n" href="https://n8n.4u.ax"><svg class="art" viewBox="0 0 150 104" aria-hidden="true"><path d="M42 52h16c22 0 14-28 38-28h10M58 52c22 0 14 28 38 28h10"/><rect class="s" x="8" y="35" width="36" height="34" rx="11"/><path class="n" d="M28 41l-9 13h6l-2 9 10-13h-7z"/><rect class="p" x="106" y="8" width="36" height="32" rx="11"/><rect class="p" x="106" y="64" width="36" height="32" rx="11"/><path d="M117 24l5 5 9-10M117 80l5 5 9-10"/></svg><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 9-12h-6z"/></svg></i><span class="t"><strong>الأتمتة</strong><small>إنجاز المهام المتكررة تلقائيًا</small></span></a>
 <a class="apps" href="https://apps.4u.ax"><svg class="art" viewBox="0 0 150 104" aria-hidden="true"><rect class="p" x="12" y="10" width="38" height="38" rx="12"/><rect class="s" x="56" y="10" width="38" height="38" rx="12"/><rect class="f" x="100" y="10" width="38" height="38" rx="12"/><rect class="f" x="12" y="56" width="38" height="38" rx="12"/><rect class="p" x="56" y="56" width="38" height="38" rx="12"/><rect class="p" x="100" y="56" width="38" height="38" rx="12"/><path class="o" d="M69 35l12-12M71 23h10v10"/></svg><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.800"/></svg></i><span class="t"><strong>التطبيقات</strong><small>تطبيقات <bdi>4U</bdi> الأخرى</small></span></a>
 <a class="vpn" href="https://vpn.4u.ax"><svg class="art" viewBox="0 0 150 104" aria-hidden="true"><circle class="p" cx="75" cy="52" r="48"/><circle class="f" cx="75" cy="52" r="36"/><path d="M4 52h20M126 52h20" stroke-dasharray="1 8"/><path class="s" d="M75 24l22 8v17c0 14-9 24-22 30-13-6-22-16-22-30V32z"/><path class="o" d="M66 51l7 7 12-14" stroke-width="3.500"/></svg><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.500 2.800v5.700c0 4.300-3.100 7.600-7.500 9.200-4.400-1.600-7.500-4.900-7.500-9.200V5.800zM8.800 12l2.300 2.300 4.200-4.700"/></svg></i><span class="t"><strong>الاتصال الآمن</strong><small>إدارة الشبكة الخاصة <bdi>VPN</bdi></small></span></a>
 </nav></main>
-<main class="w" id="contact" hidden><div>
+<main class="w" id="v-contact" hidden><div>
 <form id="form" novalidate>
 <h1 tabindex="-1">تواصل معي</h1>
 <div class="two">
@@ -81,18 +92,46 @@ input:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 99p
 </form>
 <div id="done" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M7.500 12.300l3 3 6-6.500"/></svg><h1 tabindex="-1">وصلتني رسالتك</h1><p id="donetext">شكرًا لك، سأرد عليك عبر بريدك.</p><button class="btn" id="again" type="button">رسالة جديدة</button></div>
 </div></main>
-<footer class="w">© 2026 إبراهيم الغامدي</footer>
-<div id="bar" role="navigation" aria-label="التنقل"><a href="#services" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.800"/></svg>الخدمات</a><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="3"/><path d="M4.500 8l7.500 5.500L19.500 8"/></svg>تواصل معي</a></div>
+<main class="w" id="v-about" hidden>
+<article data-l="ar" lang="ar" dir="rtl"><section class="story"><svg class="flow" viewBox="0 0 330 84" aria-hidden="true"><path class="b" d="M10 78h150"/><g class="f"><circle cx="318" cy="22" r="4"/><circle cx="296" cy="60" r="5"/><circle cx="306" cy="42" r="3"/><circle cx="276" cy="14" r="5"/><circle cx="280" cy="38" r="4"/><circle cx="262" cy="66" r="4"/><circle cx="252" cy="28" r="4"/><circle cx="240" cy="50" r="5"/><circle cx="226" cy="18" r="3"/><circle cx="222" cy="66" r="4"/><circle cx="206" cy="36" r="4"/><circle cx="196" cy="56" r="4"/><circle cx="182" cy="46" r="4"/><circle cx="182" cy="64" r="4"/><rect x="142" y="54" width="18" height="24" rx="6"/><rect x="112" y="44" width="18" height="34" rx="6"/><rect x="82" y="50" width="18" height="28" rx="6"/><rect x="52" y="32" width="18" height="46" rx="6"/></g><rect class="v" x="20" y="16" width="20" height="62" rx="6"/><path d="M151 44l-30-10-30 6-30-18-28-14"/><circle class="v" cx="31" cy="7" r="5"/></svg>
+<h1 tabindex="-1">لماذا <bdi>4U</bdi>؟</h1>
+<p>أؤمن بأن القرار الجيد يبدأ من بيانات موثوقة. ومن هذا المنطلق، درست في رسالتي للماجستير أثر حوكمة البيانات على اتخاذ القرار في المؤسسات الحكومية السعودية، بالتطبيق على جامعة الإمام عبدالرحمن <span class="nb">بن فيصل.</span></p>
+<p>وامتدادًا لهذا الاهتمام، نشأت <bdi>4U</bdi>: منصة شخصية تجمع أدوات لتحليل البيانات والتحقق من جودتها، وخدمات للذكاء الاصطناعي والأتمتة، تساعدك على فهم بياناتك والوثوق بها قبل أن تبني <span class="nb">عليها قرارك.</span></p></section>
+<section class="me"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="3"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg>خصوصية بياناتك</h2><p>أدوات التحليل تعمل محليًا: تقرأ ملفك داخل متصفحك على جهازك، ولا تُرسله إلى أي خادم. أما خدمات الذكاء الاصطناعي والأتمتة فتعمل عبر الإنترنت، وتعالج <span class="nb">ما ترسله إليها.</span></p></section>
+<section class="me"><h2>نبذة عني</h2><p>أعمل في قطاع التعليم العالي، وتتركز خبرتي في تحليل البيانات وتطوير إجراءات العمل وإدارة مشاريع <span class="nb">الأنظمة الأكاديمية.</span></p></section></article>
+<article data-l="en" lang="en" dir="ltr" hidden><section class="story"><svg class="flow" viewBox="0 0 330 84" aria-hidden="true"><path class="b" d="M10 78h150"/><g class="f"><circle cx="318" cy="22" r="4"/><circle cx="296" cy="60" r="5"/><circle cx="306" cy="42" r="3"/><circle cx="276" cy="14" r="5"/><circle cx="280" cy="38" r="4"/><circle cx="262" cy="66" r="4"/><circle cx="252" cy="28" r="4"/><circle cx="240" cy="50" r="5"/><circle cx="226" cy="18" r="3"/><circle cx="222" cy="66" r="4"/><circle cx="206" cy="36" r="4"/><circle cx="196" cy="56" r="4"/><circle cx="182" cy="46" r="4"/><circle cx="182" cy="64" r="4"/><rect x="142" y="54" width="18" height="24" rx="6"/><rect x="112" y="44" width="18" height="34" rx="6"/><rect x="82" y="50" width="18" height="28" rx="6"/><rect x="52" y="32" width="18" height="46" rx="6"/></g><rect class="v" x="20" y="16" width="20" height="62" rx="6"/><path d="M151 44l-30-10-30 6-30-18-28-14"/><circle class="v" cx="31" cy="7" r="5"/></svg>
+<h1 tabindex="-1">Why 4U?</h1>
+<p>I believe good decisions start with data you can trust. That is why my master’s thesis examined how data governance affects decision-making in Saudi government institutions, in an applied study at Imam Abdulrahman Bin <span class="nb">Faisal University.</span></p>
+<p>That interest grew into 4U: a personal platform that brings together tools for data analysis and quality checks, along with AI and automation services, to help you understand your data and trust it before you base <span class="nb">a decision on it.</span></p></section>
+<section class="me"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="3"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg>Your data privacy</h2><p>The analysis tools run locally: they read your file inside your browser, on your device, and send it to no server. AI and automation services work online and process <span class="nb">what you send them.</span></p></section>
+<section class="me"><h2>About me</h2><p>I work in higher education. My experience centers on data analysis, process improvement and managing academic <span class="nb">systems projects.</span></p></section></article>
+</main>
+<footer class="w" id="foot">© 2026 <span id="own">إبراهيم الغامدي</span></footer>
+<div id="bar" role="navigation" aria-label="التنقل"><a href="#services" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.800"/></svg><span data-en="Services">الخدمات</span></a><a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500a6 6 0 0 1 3.500 10.900V17h-7v-2.600A6 6 0 0 1 12 3.500zM9.500 20.500h5"/></svg><span data-en="Why 4U?">لماذا 4U؟</span></a><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="3"/><path d="M4.500 8l7.500 5.500L19.500 8"/></svg><span data-en="Contact">تواصل معي</span></a></div>
 <script>{
 const $=i=>document.getElementById(i),F=['name','email','message'],K='4u.contact';
-const views={services:$('services'),contact:$('contact')};
-const route=focus=>{const v=location.hash==='#contact'&&document.documentElement.dataset.contact==='on'?'contact':'services';
+const root=document.documentElement,paths=root.dataset.paths==='on';
+const views={services:$('v-services'),about:$('v-about'),contact:$('v-contact')};
+const TITLE={ar:'لماذا 4U؟',en:'Why 4U?'};
+const lang=()=>/^#(about-)?en$/.test(location.hash)?'en':'ar';
+const url=(v,l='ar')=>paths?(v==='about'?'/about'+(l==='en'?'#en':''):v==='contact'?'/#contact':'/'):'#'+v+(l==='en'?'-en':'');
+const where=()=>paths&&/^\/about\/?$/.test(location.pathname)||/^#about/.test(location.hash)?'about':location.hash==='#contact'&&root.dataset.contact==='on'?'contact':'services';
+const label=e=>{e.dataset.ar??=e.textContent;return e.dataset};
+const route=focus=>{const v=where(),l=v==='about'?lang():'ar';
   for(const k in views)views[k].hidden=k!==v;
+  document.querySelectorAll('[data-l]').forEach(a=>a.hidden=a.dataset.l!==l);
+  document.querySelectorAll('#bar span').forEach(e=>e.textContent=label(e)[l]);
+  root.lang=l;$('foot').dir=$('bar').dir=l==='en'?'ltr':'rtl';
+  $('own').textContent=l==='en'?'Ibrahim Alghamdi':'إبراهيم الغامدي';
+  $('lang').hidden=v!=='about';$('lang').textContent=l==='en'?'العربية':'English';$('lang').lang=l==='en'?'ar':'en';
+  document.title=v==='about'?TITLE[l]:v==='contact'?'تواصل معي | 4U':'بوابة 4U';
   document.querySelectorAll('#bar a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(v==='contact')setTimeout(()=>human());
-  scrollTo(0,0);if(focus&&v==='contact')views.contact.querySelector('form:not([hidden]) h1,div:not([hidden])>h1')?.focus({preventScroll:true})};
-document.querySelectorAll('#bar a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(location.hash!==a.hash)location.hash=a.hash;else route()}));
-addEventListener('hashchange',()=>route(true));route();
+  scrollTo(0,0);if(focus&&v!=='services')views[v].querySelector('article:not([hidden]) h1,form:not([hidden]) h1,div:not([hidden])>h1')?.focus({preventScroll:true})};
+const go=(v,l)=>{history.pushState(null,'',url(v,l));route(true)};
+document.querySelectorAll('#bar a').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const v=a.hash.slice(1);v===where()?scrollTo(0,0):go(v)}));
+$('lang').addEventListener('click',()=>{history.replaceState(null,'',url('about',lang()==='en'?'ar':'en'));route()});
+addEventListener('popstate',()=>route(true));route();
 const save=()=>{try{sessionStorage.setItem(K,JSON.stringify(F.map(i=>$(i).value)))}catch{}};
 try{(JSON.parse(sessionStorage.getItem(K))||[]).forEach((v,i)=>$(F[i]).value=v)}catch{}
 const count=()=>{const l=$('message').maxLength-$('message').value.length;$('count').textContent=l<=500?'الأحرف المتبقية: '+l:''};

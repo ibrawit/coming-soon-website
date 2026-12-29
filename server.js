@@ -22,6 +22,9 @@ const PORT = Number(process.env.PORT) || 80;
 const page = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 const pageOn = page.replace('data-contact="off"', 'data-contact="on"');
 const pageTs = pageOn.replace('data-turnstile=""', `data-turnstile="${TS_SITE}"`);
+// «لماذا 4U؟» قسم في الصفحة نفسها له رابطه /about؛ يتغير هنا العنوان والوصف لنتائج البحث والمشاركة.
+const asAbout = h => h.replace('<title>بوابة 4U</title>', '<title>لماذا 4U؟</title>')
+  .replace('content="بوابة 4U"', 'content="منصة شخصية تجمع أدوات لتحليل البيانات والتحقق من جودتها، وخدمات للذكاء الاصطناعي والأتمتة."');
 let ready = false, human = false;
 
 // النموذج يظهر فقط بعد أن يقبل Brevo المفتاح. الفحص من مورد Transactional email
@@ -191,7 +194,9 @@ else http.createServer((req, res) => {
   if (p === '/healthz') return send(res, 200, 'ok', 'text/plain');
   if (p === '/api/contact') return req.method === 'POST' ? contact(req, res).catch(e => { console.error(e); if (!res.headersSent) send(res, 500, { error: 'server' }); }) : send(res, 405, { error: 'method' }, undefined, { Allow: 'POST' });
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { error: 'method' });
-  if (p === '/' || p === '/index.html') return send(res, 200, ready ? (human ? pageTs : pageOn) : page, 'text/html; charset=utf-8');
+  const html = ready ? (human ? pageTs : pageOn) : page;
+  if (p === '/' || p === '/index.html') return send(res, 200, html, 'text/html; charset=utf-8');
+  if (p === '/about' || p === '/about/') return send(res, 200, asAbout(html), 'text/html; charset=utf-8');
   send(res, 404, 'الصفحة غير موجودة', 'text/plain; charset=utf-8');
 }).listen(PORT, () => { console.log('listening', PORT); checkKey(); checkTurnstile(); });
 process.on('SIGTERM', () => process.exit(0));
